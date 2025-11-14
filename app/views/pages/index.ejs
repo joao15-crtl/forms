@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato</title>
+  <link rel="stylesheet" href="/css/formulario.css">
+</head>
+<body>
+  <main>
+    <h1>Contato</h1>
+
+    <% if (msg) { %>
+      <div class="msg"><%= msg %></div>
+    <% } %>
+
+    <form action="/enviar" method="POST">
+      <label>Nome</label>
+      <input type="text" name="nome" required placeholder="Digite seu nome">
+
+      <label>Email</label>
+      <input type="email" name="email" required placeholder="Digite seu email">
+
+      <label>Telefone</label>
+      <input type="text" name="telefone" required placeholder="(XX) XXXXX-XXXX"
+             pattern="\(\d{2}\) \d{5}-\d{4}" title="Digite no formato (XX) XXXXX-XXXX" value="(11) 98765-4321">
+
+      <label>Assunto</label>
+      <input type="text" name="assunto" placeholder="Digite o assunto">
+
+      <label>Mensagem</label>
+      <textarea name="mensagem" required placeholder="Escreva sua mensagem"></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+</body>
+</html>
